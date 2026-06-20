@@ -1,36 +1,230 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Charcuterie Frontend
 
-## Getting Started
+Frontend application for a modern charcuterie board ordering and event management platform.
 
-First, run the development server:
+This project is being built as a production-style portfolio application to demonstrate modern frontend engineering practices, full-stack integration, cloud deployment, and user experience design.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+The application will serve as the customer-facing experience for browsing products, requesting quotes, booking events, and managing orders.
+
+## Tech Stack
+
+### Frontend
+
+* Next.js 16
+* React 19
+* TypeScript
+* Tailwind CSS 4
+
+### API Integration
+
+* FastAPI Backend
+* REST APIs
+* OpenAPI Documentation
+
+### Deployment
+
+* Vercel
+
+### Planned Additions
+
+* TanStack Query
+* React Hook Form
+* Zod
+* Better Auth or Clerk
+* Storybook
+* Playwright
+
+---
+
+## Architecture
+
+```text
+Browser
+   │
+   ▼
+Next.js
+   │
+   ▼
+FastAPI Backend
+   │
+   ▼
+PostgreSQL
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The frontend is intentionally separated into its own repository to mirror modern production environments where frontend and backend services are independently deployed and scaled.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```text
+app/
+├── page.tsx          # Home page
+├── layout.tsx        # Root layout
+├── globals.css       # Global styles
+└── favicon.ico
 
-To learn more about Next.js, take a look at the following resources:
+public/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Planned structure:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+app/
+├── page.tsx
+├── layout.tsx
+├── products/
+├── events/
+├── orders/
+├── account/
+└── admin/
 
-## Deploy on Vercel
+components/
+├── ui/
+├── forms/
+├── products/
+├── orders/
+└── layout/
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+lib/
+├── api/
+├── hooks/
+├── types/
+└── utils/
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Local Development
+
+### Prerequisites
+
+* Node.js 22+
+* pnpm
+
+### Install Dependencies
+
+```bash
+pnpm install
+```
+
+### Start Development Server
+
+```bash
+pnpm dev
+```
+
+Application available at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Environment Variables
+
+Create:
+
+```text
+.env.local
+```
+
+Example:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+The frontend communicates with the FastAPI backend through this base URL.
+
+---
+
+## Planned Features
+
+### Marketing Site
+
+* Landing page
+* Product showcase
+* Service descriptions
+* Contact information
+
+### Customer Features
+
+* Request quote workflow
+* Event booking
+* Order tracking
+* Customer account management
+
+### Administrative Features
+
+* Order management dashboard
+* Customer management
+* Event calendar
+* Revenue reporting
+
+### Future AI Features
+
+* Automated quote generation
+* Board recommendations
+* Customer segmentation
+* Event planning assistance
+
+---
+
+## Engineering Goals
+
+This project is intentionally designed to demonstrate skills relevant to:
+
+* Full Stack Engineer
+* Senior Software Engineer
+* Data Platform Engineer
+* Product Engineer
+
+Areas of focus include:
+
+* Modern React architecture
+* Server and client components
+* Type-safe API integration
+* Responsive UI design
+* Cloud deployment
+* CI/CD
+* Authentication
+* Analytics instrumentation
+
+---
+
+## Development Milestones
+
+### Week 1 - Frontend Foundation
+
+* Initialized Next.js application
+* Configured TypeScript
+* Configured Tailwind CSS
+* Established project structure
+* Separated frontend and backend repositories
+
+### Upcoming
+
+* [ ] Design system
+* [ ] Navigation layout
+* [ ] API client
+* [ ] Customer quote workflow
+* [ ] Order management screens
+* [ ] Authentication
+* [ ] Analytics dashboards
+* [ ] Production deployment
+
+---
+
+## Backend Repository
+
+The frontend communicates with a separate FastAPI backend service responsible for:
+
+* Customer management
+* Order management
+* Event scheduling
+* Analytics
+* AI-assisted workflows
+
+This separation mirrors common production architectures and allows frontend and backend services to evolve independently.
